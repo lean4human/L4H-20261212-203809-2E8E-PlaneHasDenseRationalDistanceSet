@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203809-2E8E-PlaneHasDenseRationalDistanceSet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a subset $S \\subseteq \\mathbb{R}^2$ that is dense in the plane and such that the Euclidean distance $d(x,y)$ belongs to $\\mathbb{Q}$ for every pair of distinct points $x,y \\in S$?",
+          "title": "Erdős–Ulam Problem on Dense Rational Distance Sets",
+          "value": "A single Lean proposition fixes both requirements together. A proof supplies existence and a refutation rules out every candidate under the same Euclidean metric."
+        },
+        "zh": {
+          "statement": "是否存在子集 $S \\subseteq \\mathbb{R}^2$，使得 $S$ 在整个平面中稠密，并且对 $S$ 中任意两个不同的点 $x,y$，欧氏距离 $d(x,y)$ 都属于 $\\mathbb{Q}$？",
+          "title": "埃尔德什–乌拉姆问题：平面上的稠密有理距离集",
+          "value": "同一个 Lean 命题同时固定欧氏稠密性与两两距离的有理性。证明给出存在性，否证排除满足这两个条件的全部候选。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stanisław Marcin Ulam"
+        ],
+        "locator": "Paul Erdős, Some unsolved problems (1961), p. 246, section III, item 8, the question explicitly attributed to Ulam.",
+        "path": "README.md",
+        "prior_credit": "Ulam posed the question. Erdős recorded it and expected a negative answer. Tao, Shaffaf, and Pasten obtained conditional negative answers. The Formal Conjectures authors stated the existence proposition in Lean.",
+        "revision": "42017182399ed79dadab516ec43462889ce349a6",
+        "sha256": "3968d7c523f081675b9eecef2b6d949e3a5452c24b006903cbc8a8030a07c7f8"
+      },
+      "state": "preparing",
+      "target_digest": "3a021dc435fbb7534b1a4300c75c4eb80ef962e0d603aca56b507cb8e48278b2"
+    }
+  }
 }
