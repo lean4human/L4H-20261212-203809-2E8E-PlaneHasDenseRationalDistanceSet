@@ -31,8 +31,8 @@
         "locator": "Paul Erdős, Some unsolved problems (1961), p. 246, section III, item 8, the question explicitly attributed to Ulam.",
         "path": "README.md",
         "prior_credit": "Ulam posed the question. Erdős recorded it and expected a negative answer. Tao, Shaffaf, and Pasten obtained conditional negative answers. The Formal Conjectures authors stated the existence proposition in Lean.",
-        "revision": "42017182399ed79dadab516ec43462889ce349a6",
-        "sha256": "3968d7c523f081675b9eecef2b6d949e3a5452c24b006903cbc8a8030a07c7f8"
+        "revision": "860481f6349965bcf20bef6ac2a1412db0441bea",
+        "sha256": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe"
       },
       "state": "preparing",
       "target_digest": "3a021dc435fbb7534b1a4300c75c4eb80ef962e0d603aca56b507cb8e48278b2"
