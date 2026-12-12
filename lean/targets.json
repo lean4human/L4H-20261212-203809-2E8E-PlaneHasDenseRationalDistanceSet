@@ -24,6 +24,30 @@
           "value": "同一个 Lean 命题同时固定欧氏稠密性与两两距离的有理性。证明给出存在性，否证排除满足这两个条件的全部候选。"
         }
       },
+      "review": {
+        "boundary_cases": "The density test uses open disks of positive radius. The distance from a point to itself is rational zero, so allowing diagonal pairs gives the same proposition. Any subset of a line or circle misses open disks disjoint from that line or circle.",
+        "correspondence": {
+          "conclusion": "The proposition asks whether there exists such a set. Its negation says that every dense subset of the plane has two distinct members at irrational distance.",
+          "correspondence": "The existential binder ranges over planar sets. The conjunction joins ambient density and the pairwise relation on that set. The distance is real-valued, and range membership supplies a rational value for each pair.",
+          "definitions": "The real and imaginary parts identify the complex plane isometrically with the Euclidean real plane. Ambient density amounts to meeting each open disk of positive radius. A real distance is rational when it belongs to the image of the rational-to-real cast.",
+          "hypotheses": "The set must be dense in the ambient Euclidean plane, and every pair of distinct members must have rational Euclidean distance. Both properties constrain the same witness. The question uses the usual Euclidean metric.",
+          "reviewer": "site-review-xv9a-g4FleD7Mthqm2owTJVDV8YSNQnvsgnrFX1JeQI",
+          "scope": "The frozen English and Chinese statements ask the same existence question. Bombieri–Lang and abc are hypotheses in the later conditional nonexistence literature. Qiu, arXiv version 2608.23529v1, section 1, records the planar density question as open on 24 August 2026.",
+          "source_statement": "In Some unsolved problems, section III, item 8, printed page 246, Erdős writes, “ULAM asked” and asks, “Does there exist a set T dense in the plane so that all the distances between points of T are rational?” Erdős then gives his expectation of a negative answer. Erdős Problems 212 restates the same existence question."
+        },
+        "dependencies": "The frozen file imports Mathlib for the complex metric, ambient density, set pairwise quantification and the cast from rationals to reals. The proposition body coincides with Erdos212.erdos_212 in Formal Conjectures at commit 9bc65daced6ad17f08f3fada894af359ce75c38b, file FormalConjectures/ErdosProblems/212.lean. The upstream declaration uses a sorry placeholder.",
+        "domains": "Points range over the entire real plane via the complex plane. Distances take values in the reals. The rational cast constrains distance values, while the point coordinates range over the reals.",
+        "evidence": {
+          "audit_sha256": "41d45676057cd3e8a5b92c0cd8379c804bb8415982c033638f113ec19643211b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35bd4c69f65b8c27af8d5773a47d45680d8d272ee857ac5b085ee766f84a47f8"
+        },
+        "nonvacuity": "Density forces a candidate to meet disjoint open disks and hence contain distinct points. Rational points on a line provide a simple illustration of the separate pairwise condition. The rational-coordinate grid illustrates the separate density condition and contains a pair at distance square root of two.",
+        "preparer": "site-publication-860481f6349965bcf20bef6ac2a1412db0441bea",
+        "reviewer": "site-review-xv9a-g4FleD7Mthqm2owTJVDV8YSNQnvsgnrFX1JeQI",
+        "source_sha256": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe",
+        "target_digest": "3a021dc435fbb7534b1a4300c75c4eb80ef962e0d603aca56b507cb8e48278b2"
+      },
       "source": {
         "authors": [
           "Stanisław Marcin Ulam"
@@ -34,7 +58,7 @@
         "revision": "860481f6349965bcf20bef6ac2a1412db0441bea",
         "sha256": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a021dc435fbb7534b1a4300c75c4eb80ef962e0d603aca56b507cb8e48278b2"
     }
   }
