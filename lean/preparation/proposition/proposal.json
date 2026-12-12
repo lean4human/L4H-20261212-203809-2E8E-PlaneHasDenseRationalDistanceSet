@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a subset $S \\subseteq \\mathbb{R}^2$",
+      "id": "planar-existence",
+      "lean_fragment": "∃ u : Set ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ is dense if every nonempty open disk in the plane meets $S$.",
+      "id": "whole-plane-density",
+      "lean_fragment": "Dense u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the Euclidean metric $d$ on $\\mathbb{R}^2$.",
+      "id": "euclidean-metric",
+      "lean_fragment": "dist c₁ c₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of distinct points $x,y \\in S$",
+      "id": "all-distinct-pairs",
+      "lean_fragment": "u.Pairwise fun c₁ c₂ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Euclidean distance $d(x,y)$ belongs to $\\mathbb{Q}$",
+      "id": "rational-distance",
+      "lean_fragment": "dist c₁ c₂ ∈ Set.range Rat.cast",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-860481f6349965bcf20bef6ac2a1412db0441bea",
+  "reading": {
+    "en": {
+      "contribution": "The formalization places the usual Euclidean metric on the entire plane and asks for a single dense set whose mutual distances are rational. A proof would establish existence, and a refutation would rule out every such set.",
+      "credit": "Stanisław Marcin Ulam posed the question. Paul Erdős recorded it in 1961 and expected a negative answer. Terence Tao and Jafar Shaffaf derived nonexistence from the Bombieri–Lang conjecture. Hector Pasten derived nonexistence from the abc conjecture. The Formal Conjectures authors supplied the Lean statement.",
+      "motivation": "Rational distances are easy to arrange densely along a line. Ulam asked whether one set can meet every open disk in the plane while keeping all distances between its points rational.",
+      "statement": "Does there exist a subset $S \\subseteq \\mathbb{R}^2$ that is dense in the plane and such that the Euclidean distance $d(x,y)$ belongs to $\\mathbb{Q}$ for every pair of distinct points $x,y \\in S$?",
+      "title": "Erdős–Ulam Problem on Dense Rational Distance Sets"
+    },
+    "zh": {
+      "contribution": "形式化采用整个平面的通常欧氏距离，并用同一个集合同时承担全平面稠密性与两两距离有理性。证明该命题即可回答存在，否证则排除所有满足这两个条件的集合。",
+      "credit": "斯坦尼斯瓦夫·马尔钦·乌拉姆提出此问。保罗·埃尔德什于 1961 年记载此问，并预期答案为否。陶哲轩和贾法尔·沙法夫分别从邦别里–朗猜想推出不存在性，赫克托尔·帕斯滕则从 abc 猜想推出不存在性。Formal Conjectures 的作者给出了 Lean 命题。",
+      "motivation": "在一条直线上可以取到稠密的有理距离集。乌拉姆问，能否用同一个集合与平面上的每个开圆盘相交，同时让集合中任意两点之间的距离都是有理数。",
+      "statement": "是否存在子集 $S \\subseteq \\mathbb{R}^2$，使得 $S$ 在整个平面中稠密，并且对 $S$ 中任意两个不同的点 $x,y$，欧氏距离 $d(x,y)$ 都属于 $\\mathbb{Q}$？",
+      "title": "埃尔德什–乌拉姆问题：平面上的稠密有理距离集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203809-2E8E-PlaneHasDenseRationalDistanceSet",
+  "review_scope": {
+    "boundary_cases": "The density test uses open disks of positive radius. The distance from a point to itself is rational zero, so allowing diagonal pairs gives the same proposition. Any subset of a line or circle misses open disks disjoint from that line or circle.",
+    "correspondence": {
+      "conclusion": "The proposition asks whether there exists such a set. Its negation says that every dense subset of the plane has two distinct members at irrational distance.",
+      "correspondence": "The existential binder ranges over planar sets. The conjunction joins ambient density and the pairwise relation on that set. The distance is real-valued, and range membership supplies a rational value for each pair.",
+      "definitions": "The real and imaginary parts identify the complex plane isometrically with the Euclidean real plane. Ambient density amounts to meeting each open disk of positive radius. A real distance is rational when it belongs to the image of the rational-to-real cast.",
+      "hypotheses": "The set must be dense in the ambient Euclidean plane, and every pair of distinct members must have rational Euclidean distance. Both properties constrain the same witness. The question uses the usual Euclidean metric.",
+      "reviewer": "site-review-xv9a-g4FleD7Mthqm2owTJVDV8YSNQnvsgnrFX1JeQI",
+      "scope": "The frozen English and Chinese statements ask the same existence question. Bombieri–Lang and abc are hypotheses in the later conditional nonexistence literature. Qiu, arXiv version 2608.23529v1, section 1, records the planar density question as open on 24 August 2026.",
+      "source_statement": "In Some unsolved problems, section III, item 8, printed page 246, Erdős writes, “ULAM asked” and asks, “Does there exist a set T dense in the plane so that all the distances between points of T are rational?” Erdős then gives his expectation of a negative answer. Erdős Problems 212 restates the same existence question."
+    },
+    "dependencies": "The frozen file imports Mathlib for the complex metric, ambient density, set pairwise quantification and the cast from rationals to reals. The proposition body coincides with Erdos212.erdos_212 in Formal Conjectures at commit 9bc65daced6ad17f08f3fada894af359ce75c38b, file FormalConjectures/ErdosProblems/212.lean. The upstream declaration uses a sorry placeholder.",
+    "domains": "Points range over the entire real plane via the complex plane. Distances take values in the reals. The rational cast constrains distance values, while the point coordinates range over the reals.",
+    "nonvacuity": "Density forces a candidate to meet disjoint open disks and hence contain distinct points. Rational points on a line provide a simple illustration of the separate pairwise condition. The rational-coordinate grid illustrates the separate density condition and contains a pair at distance square root of two.",
+    "preparer": "site-publication-860481f6349965bcf20bef6ac2a1412db0441bea",
+    "reviewer": "site-review-xv9a-g4FleD7Mthqm2owTJVDV8YSNQnvsgnrFX1JeQI",
+    "source_sha256": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe",
+    "target_digest": "3a021dc435fbb7534b1a4300c75c4eb80ef962e0d603aca56b507cb8e48278b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stanisław Marcin Ulam"
+    ],
+    "locator": "Paul Erdős, Some unsolved problems (1961), p. 246, section III, item 8, the question explicitly attributed to Ulam.",
+    "path": "README.md",
+    "prior_credit": "Ulam posed the question. Erdős recorded it and expected a negative answer. Tao, Shaffaf, and Pasten obtained conditional negative answers. The Formal Conjectures authors stated the existence proposition in Lean.",
+    "revision": "860481f6349965bcf20bef6ac2a1412db0441bea",
+    "sha256": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe"
+  },
+  "source_digest": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe",
+  "sources": {
+    "README.md": {
+      "sha256": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast\n)\n",
+    "state": "preparing",
+    "target_digest": "3a021dc435fbb7534b1a4300c75c4eb80ef962e0d603aca56b507cb8e48278b2"
+  },
+  "target_id": "proposition"
+}

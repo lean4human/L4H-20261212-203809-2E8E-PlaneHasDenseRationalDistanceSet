@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The subset may be the whole plane at the type level. The pair from zero to the point with both coordinates one excludes that candidate.",
+      "clause": "planar-existence",
+      "conclusion": "A witness gives an affirmative answer to Ulam's existence question. A proof of the negation would exclude every witness.",
+      "definitions": "A complex point corresponds to its two real coordinates, and Set ℂ represents arbitrary subsets of that plane.",
+      "dependencies": "The formal expression uses Mathlib's complex numbers and sets. Its existential binder agrees with the pinned Formal Conjectures statement.",
+      "hypotheses": "The same chosen subset must satisfy ambient density and the pairwise distance constraint.",
+      "nonvacuity": "The empty set and singletons fail density. Every dense candidate meets infinitely many pairwise disjoint open disks.",
+      "quantifiers": "The existential binder chooses one set for both properties in its scope.",
+      "scope_and_credit": "Erdős records Ulam's question at page 246, section III, item 8. Erdős's expectation appears immediately after the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A set whose closure is a line, a circle, or a proper closed region misses some nonempty ambient open disk.",
+      "clause": "whole-plane-density",
+      "conclusion": "The chosen set is dense throughout the Euclidean real plane.",
+      "definitions": "Dense u means the closure of u is the entire ambient space. Open balls in the complex metric are Euclidean open disks under the coordinate isometry.",
+      "dependencies": "This clause uses the topology induced by Mathlib's metric on the complex numbers and the definition of Dense.",
+      "hypotheses": "Density is evaluated in the ambient complex plane. It is required of the set that also satisfies the distance constraint.",
+      "nonvacuity": "The set must intersect disks arbitrarily far from the origin. In particular, finite and bounded sets fail the density condition.",
+      "quantifiers": "For every center in the complex plane and every positive radius, the corresponding open disk contains a member of the chosen set.",
+      "scope_and_credit": "Qiu's section 1 records the planar density question as open in the preprint dated 24 August 2026. His infinite sets in affine general position address a separate property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance from the origin to the point with both coordinates one is the square root of two. The squared distance is two.",
+      "clause": "euclidean-metric",
+      "conclusion": "The real number checked for rationality is the ordinary Euclidean distance.",
+      "definitions": "Complex distance is the norm of the difference. In real and imaginary coordinates this is the Euclidean length of the coordinate difference.",
+      "dependencies": "Mathlib provides the complex norm and its metric. The coordinate identification is an isometry.",
+      "hypotheses": "The theorem uses the standard metric on the complex numbers. Its two real coordinates are unrestricted.",
+      "nonvacuity": "A dense candidate contains distinct points, so this metric supplies positive distances to the rationality condition.",
+      "quantifiers": "The same metric measures every pair of planar points considered by the pairwise predicate.",
+      "scope_and_credit": "The English and Chinese assumptions specify the Euclidean metric. Erdős states the original question about ordinary distances in the plane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated point has distance zero. Adding that diagonal case leaves the condition equivalent to the source wording.",
+      "clause": "all-distinct-pairs",
+      "conclusion": "For every distinct pair in the witness, their distance belongs to the cast image of the rationals.",
+      "definitions": "Set.Pairwise applies its binary predicate to every two distinct elements of the set.",
+      "dependencies": "Mathlib's Set.Pairwise supplies both membership conditions and the distinctness condition.",
+      "hypotheses": "Both points must belong to the same chosen set. The pairwise relation assumes that the points differ.",
+      "nonvacuity": "Members chosen from disjoint open disks form a distinct pair. The predicate therefore applies to actual pairs in any candidate.",
+      "quantifiers": "For any first and second points in the chosen set, distinctness triggers the rational distance requirement.",
+      "scope_and_credit": "Corvaja, Turchet and Zannier's journal Theorem 1 gives a criterion for density of points at rational distances from three prescribed noncollinear points. Ulam's question requires rational distance between every pair in a single dense set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the cast range. Positive distances between distinct points must belong to that same range.",
+      "clause": "rational-distance",
+      "conclusion": "Every distance between distinct members is a rational real number.",
+      "definitions": "Set.range Rat.cast is the range of the cast from the rationals into the reals because dist takes real values.",
+      "dependencies": "The codomain of the real-valued distance fixes the codomain of Rat.cast. Range membership expresses existence of a rational preimage.",
+      "hypotheses": "The cast constrains the real distance itself. The selected points may have arbitrary real coordinates.",
+      "nonvacuity": "The rational-coordinate grid is dense, yet the distance across the unit square diagonal is irrational. The rationality test is an additional restriction on a dense set.",
+      "quantifiers": "For each distinct pair there is a rational number whose real cast equals its distance. Different pairs can have different rational witnesses.",
+      "scope_and_credit": "Tao's Conjecture 2, Theorem 4 and Remark 5 yield nonexistence assuming Bombieri–Lang. Shaffaf's Theorem 2 reaches the same conditional conclusion. Pasten gives the abc implication, whose negative direction is explicit in Ascher, Braune and Turchet's introduction. Their Theorem 1.1 assumes Lang's conjecture for uniformity. Solymosi and de Zeeuw's Theorems 2.1 and 2.2 restrict intersections with algebraic curves. Corvaja, Turchet and Zannier's journal Proposition 23 uses Bombieri–Lang to show that the rational points on the four-point surface are not Zariski dense. The final paragraph of section 6 uses this to exclude Zariski-dense planar rational distance sets. A polynomial vanishing on a Euclidean-dense set vanishes throughout the plane, so the same assumption excludes Euclidean density. These results are saved as background references.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35bd4c69f65b8c27af8d5773a47d45680d8d272ee857ac5b085ee766f84a47f8",
+  "repository": "lean4human/L4H-20261212-203809-2E8E-PlaneHasDenseRationalDistanceSet",
+  "reviewer_operation": "site-review-xv9a-g4FleD7Mthqm2owTJVDV8YSNQnvsgnrFX1JeQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős attributes the question to Ulam on printed page 246, section III, item 8. The English and Chinese manuscripts preserve the existential set, density in the entire Euclidean plane, and rational distance between all pairs of its points. Taking real and imaginary parts sends a Lean witness to a source witness. The inverse isometry sends a source witness to a Lean witness. Both maps preserve every open disk and every distance. The diagonal is automatic because zero is rational. The frozen body is identical to the statement of Erdos212.erdos_212 at the pinned Formal Conjectures revision. The cited Bombieri–Lang and abc implications refute the existence proposition under their respective additional conjectures. The registered unconditional proposition retains the full open question.",
+  "source_digest": "e86f8b1c8bf7e4cb928bb98512c19fc3b00e5e4e361540537b1e41de0cf56cfe",
+  "target_id": "proposition"
+}
